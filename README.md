@@ -2,7 +2,22 @@
 
 **돌봄의 신호를 발견하고, 필요한 지원으로 연결하다.**
 
+가족을 돌보는 청소년·청년이 자신이 하는 일을 정리하고 상담 첫마디를 연습하는 **수업·발표용 시제품**입니다. 실제 신청, 자격 판정, 담당자 배정은 이루어지지 않습니다. 가상 사례로만 연습하세요.
+
+## 처음 맡은 분께
+
+| 하고 싶은 일 | 여기서 시작하세요 |
+|---|---|
+| 설치 없이 3분 체험 | 위쪽 초록색 Code → Download ZIP → 압축 모두 풀기 → 안쪽 `care-signal` 폴더 → `care-signal.html`을 Chrome 또는 Edge로 열기. 초기 웹 시연판입니다. |
+| 최신 앱 실행과 첫 수정 | [Windows에서 처음부터 따라 하기](docs/START.md) |
+| Codex에 맡기기 | [복사해서 쓰는 요청문과 팀 작업법](docs/TEAM.md) |
+| 현재 기능, 남은 일, 담당자 교체 | [인수인계서](docs/HANDOVER.md) |
+| APK·아이폰·웹 시연 준비 | [Flutter 실행 및 빌드](care-signal/mobile/README.md) |
+
+**이어서 개발할 앱은 [care-signal/mobile](care-signal/mobile)입니다.** Codex에서는 이 README와 [AGENTS.md](AGENTS.md)가 보이는 최상위 폴더를 엽니다. Android Studio에서는 그 안쪽 `care-signal/mobile`을 엽니다. 두 버전은 자동으로 동기화되지 않습니다.
+
 ## 프로젝트 소개
+
 
 돌봄 시그널은 가족돌봄 청소년·청년(Young Carer)이 자신의 돌봄 상황을 인식하고, 개인의 상황에 적합한 복지 서비스와 지원기관을 쉽게 찾을 수 있도록 돕는 애플리케이션입니다.
 

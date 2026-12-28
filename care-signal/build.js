@@ -1,0 +1,8 @@
+const fs=require('node:fs')
+const read=f=>fs.readFileSync(f,'utf8')
+const css=read('style.css').replace('bunny.svg','data:image/svg+xml;base64,'+fs.readFileSync('bunny.svg').toString('base64'))
+const html=read('index.html').replace(/<meta http-equiv=.*?>/,'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:">')
+ .replace(/<link rel="stylesheet".*?>/,'<style>'+css+'</style>')
+ .replace(/<script defer.*<\/script>/,'')
+ .replace('</body>',()=>'<script>'+read('content.js')+'\n'+read('app.js')+'</script></body>')
+fs.writeFileSync('care-signal.html',html)

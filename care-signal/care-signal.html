@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafbf8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>돌봄 시그널</title><style>*{box-sizing:border-box}
+:root{--green:#087963;--ink:#183930;--gray:#596e68;--bg:#fafbf8}
+body{margin:0;background:#e6efea;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere}
+#app{max-width:500px;min-height:100vh;margin:auto;background:var(--bg);padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
+header,.brand,button,nav,strong,.pair,.progress{display:flex;align-items:center}
+header{height:72px;padding:0 5%;font-weight:700;gap:8px}
+.brand{font-size:21px;gap:8px;font-weight:800;letter-spacing:-1.2px}
+svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand svg{background:var(--green);color:white;padding:6px;border-radius:12px;width:34px;height:34px;fill:white;stroke-width:1}
+b{display:inline-block;color:var(--green);font-size:12px;border-radius:30px;background:#e1f4eb;padding:4px 10px;letter-spacing:-.03em}
+header b{margin-left:auto;background:#eef1ed;color:#576d65}
+main{padding:0 5%;outline:none}
+button{justify-content:center;font:inherit;letter-spacing:inherit;font-weight:700;color:inherit;cursor:pointer;border:0;background:none;padding:0;min-height:44px;gap:7px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.98)}
+.back{width:44px;margin-left:-12px}
+h1,h2,p{margin:0}
+h1{font-size:26px;line-height:1.36;letter-spacing:-.065em;margin:14px 0 9px}
+h2{font-size:19px;margin:20px 0 12px}
+p{font-size:15px;color:var(--gray);margin-bottom:22px}
+.hero{padding:22px 0 22px 6%;border-radius:26px;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTAgMjEwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZnVyIiB4Mj0iLjIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmNmU1Ii8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsb3ZlIiB4Mj0iLjMiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmY5NjcwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY2NDRkIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImZsb3dlciI+PHBhdGggZD0iTTAgMFEwIDE1IDQgMjJNMiAxNlEtOSA1LTEwIDExUS0xMCAxNyAyIDE2IiBzdHJva2U9IiM2MGI2OTAiIGZpbGw9IiM2MGI2OTAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wLTRDLTgtMTctMTQtNC02IDBDLTE5IDUtNiAxMyAwIDZDNSAxNyAxNSA2IDcgMUMxNy00IDctMTQgMC00IiBmaWxsPSJ3aGl0ZSIvPjxjaXJjbGUgcj0iNCIgZmlsbD0iI2ZmYmM0MiIvPjwvZz4KPC9kZWZzPgo8cGF0aCBmaWxsPSIjYTZkZmJmIiBkPSJNMCAxOTdRNDAgMTU2IDg0IDE3M1ExNjggMTI4IDIyMCAxNTNWMjIwSDAiLz4KPHBhdGggZmlsbD0iIzc5Y2RhNiIgZD0iTTQzIDIxMFExNDQgMTY1IDIyMiAxNzdWMjIwIi8+CjxlbGxpcHNlIGN4PSIxMTIiIGN5PSIxODgiIHJ4PSI2MiIgcnk9IjkiIGZpbGw9IiM0MjljN2IiIG9wYWNpdHk9Ii4zMiIvPgo8ZyBzdHJva2U9IiM3NDU3NDciIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJ1cmwoI2Z1cikiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNODAgMTI1UTQyIDE3OSA4MyAxODdRMTExIDE5NCAxNDQgMTg0UTE3MiAxNjkgMTQxIDEyMloiLz4KPGVsbGlwc2UgY3g9Ijc0IiBjeT0iMTgwIiByeD0iMTgiIHJ5PSIxMyIvPjxlbGxpcHNlIGN4PSIxNDUiIGN5PSIxODAiIHJ4PSIxOCIgcnk9IjEzIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC03IDExMCAxMDApIj4KPHBhdGggZD0iTTczIDczQzUyIDEyIDg3LTUgOTkgNjNMMTE4IDYzQzEyNi0zIDE2MiA5IDE0NCA3MkMxODggMTA0IDE2NCAxMzkgMTEwIDEzN0M1MiAxMzggMzAgMTAyIDczIDczWiIvPgo8cGF0aCBkPSJNODQgNjBRNzUgMjggODYgNTJNMTMyIDU3UTE0MSAyNSAxMzggNTAiIHN0cm9rZT0iI2ZmYzNiMSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGcgZmlsbD0iIzUwM2IzNCIgc3Ryb2tlPSJub25lIj48ZWxsaXBzZSBjeD0iODYiIGN5PSI5NyIgcng9IjQiIHJ5PSI1LjgiLz48ZWxsaXBzZSBjeD0iMTMxIiBjeT0iOTciIHJ4PSI0IiByeT0iNS44Ii8+PC9nPgo8cGF0aCBkPSJNMTAxIDEwM1ExMDUgMTEwIDEwOSAxMDNRMTEzIDExMCAxMTcgMTAzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGcgZmlsbD0iI2ZmYjQ5YiIgc3Ryb2tlPSJub25lIj48ZWxsaXBzZSBjeD0iNzQiIGN5PSIxMDgiIHJ4PSI5IiByeT0iNSIvPjxlbGxpcHNlIGN4PSIxNDUiIGN5PSIxMDgiIHJ4PSI5IiByeT0iNSIvPjwvZz48L2c+CjxwYXRoIGQ9Ik0xMTAgMTc4QzMwIDEzNSA5MyAxMDYgMTEwIDEzNEMxMzIgMTA0IDE4MyAxMzcgMTEwIDE3OFoiIGZpbGw9InVybCgjbG92ZSkiIHN0cm9rZT0iI2Q4NTY0MCIvPgo8cGF0aCBkPSJNODYgMTM3cTMtNiA5LTUiIHN0cm9rZT0iI2ZmZGFiNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGVsbGlwc2UgY3g9Ijc4IiBjeT0iMTQ4IiByeD0iMTQiIHJ5PSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoMjkgNzggMTQ4KSIvPjxlbGxpcHNlIGN4PSIxNDQiIGN5PSIxNDgiIHJ4PSIxNCIgcnk9IjEwIiB0cmFuc2Zvcm09InJvdGF0ZSgtMjkgMTQ0IDE0OCkiLz4KPC9nPgo8dXNlIGhyZWY9IiNmbG93ZXIiIHg9IjMyIiB5PSIxNzUiLz48dXNlIGhyZWY9IiNmbG93ZXIiIHg9IjE4MSIgeT0iMTU2Ii8+CjxwYXRoIGZpbGw9IiNmZmI3MzgiIGQ9Ik00MyA2NnExIDEyIDExIDEzLTEwIDItMTEgMTMtMi0xMS0xMS0xMyA5LTIgMTEtMTNNMTc3IDQwcTEgMTIgMTEgMTMtMTAgMi0xMSAxMy0yLTExLTExLTEzIDktMiAxMS0xMyIvPgo8cGF0aCBkPSJNMTc0IDg4cTcgMCAxMCA2TTE3NSA3OHExMyAwIDE5IDEyIiBzdHJva2U9IiMyMzk3NzUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=) right bottom/52% auto no-repeat,linear-gradient(125deg,#e6f7ec,#c8f0e1);overflow:hidden}
+.hero b{background:#ffffffb8}
+.hero h1{font-size:clamp(20px,6.25vw,31px);margin:14px 0 16px;line-height:1.32}
+.hero p{font-size:13px;margin:0;font-weight:600;color:#387363}
+.primary,.option,.row,.box{width:100%;border-radius:18px}
+.primary{background:var(--green);color:white;min-height:56px;margin-top:15px;padding:12px;box-shadow:0 5px 12px #05694916;font-size:17px}
+.primary:disabled{background:#dae4e0;color:#63776f;box-shadow:none}
+.link{margin:6px auto 0;font-size:14px;color:var(--green)}
+.link svg{width:18px}
+.row,.option,.box{margin:11px 0;padding:16px;background:white;border:1px solid #e2eae5;box-shadow:0 3px 9px #33483805;text-align:left}
+.row{gap:13px;justify-content:flex-start;padding:14px}
+.row>svg{margin-left:auto;width:18px;color:#80948d}
+i{display:grid;place-items:center;flex:none;font-style:normal}
+.row i{width:46px;height:46px;border-radius:16px;color:#00836b;background:#def6eb}
+.row .tone1{background:#ede9ff;color:#7757c4}
+.row .tone2{background:#ffecd9;color:#ce622c}
+.row .tone3{background:#e4f1ff;color:#3572b4}
+small,footer{display:block;color:var(--gray);font-weight:400;font-size:13px;margin-top:2px}
+footer{text-align:center;font-size:12px;margin:16px 0}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:500px;margin:auto;padding:7px 0 calc(7px + env(safe-area-inset-bottom));background:white;border-top:1px solid #e1eae5}
+nav button{flex:1;flex-direction:column;color:#647871;font-size:12px;gap:4px;height:54px;font-weight:500}
+nav .active,strong{color:var(--green);font-weight:700}
+nav .active svg{stroke-width:2.4}
+.progress{gap:6px;margin:12px 0 30px}
+.progress>*{height:6px;background:#dfeae4;flex:1;border-radius:10px}
+.progress em{background:var(--green)}
+.option{justify-content:space-between;min-height:62px}
+.option i{border-radius:50%;border:1px solid #d8e3de;color:white}
+.option svg{width:20px;height:20px}
+.option[aria-pressed=true]{background:#e5f8ef;border-color:var(--green);color:var(--green)}
+.option[aria-pressed=true] i{background:var(--green)}
+.box{padding:20px}
+.box h2{margin:6px 0}
+.box p{margin:7px 0 20px}
+.box p:last-child{margin-bottom:0}
+.mint{background:#e4f7ee;border:0;margin:18px 0;font-size:15px}
+.mint .quote{font-size:18px;line-height:1.75;color:var(--ink)}
+.pair{gap:10px;align-items:baseline;font-size:15px;font-weight:600}
+.pair+.pair{margin-top:14px}
+.pair small{min-width:74px}
+strong{gap:6px}
+@media(max-width:355px){.row{padding:11px;gap:9px}.row i{width:38px;height:40px}.hero{background-size:49% auto,cover}small{font-size:12px}}
+@media(min-width:600px){#app{box-shadow:0 0 60px #20433812}}
+</style>
+</head>
+<body><div id="app"></div><script>const questions = [
+ ['가족을 위해 어떤 일을 하나요?', ['식사 준비와 집안일','병원에 함께 가기','동생 돌보기','몸이 불편한 가족 돕기','이야기 들어주기'],true],
+ ['얼마나 자주 돕고 있나요?', ['가끔','주 1~2일','주 3~4일','거의 매일']],
+ ['요즘 어떤 점이 힘든가요?', ['공부할 시간이 부족해요','쉴 시간이 부족해요','비용이 걱정돼요','혼자 감당하기 벅차요','아직 잘 모르겠어요']],
+ ['어떤 도움을 먼저 받고 싶나요?', ['돌봄을 나눌 사람','생활비 지원 정보','마음 편히 이야기할 곳','나에게 맞는 복지 정보']]
+]
+const sample = [[0,1],[3],[0],[0]]
+const services = [
+ ['일상 돌봄 지원','집안일과 돌봄을 나눌 방법','가족의 식사 준비나 병원 동행을 도와줄 사람이 필요한 경우','동네 돌봄 창구','제가 하는 돌봄을 나눌 방법이 있을까요?','leaf'],
+ ['생활비 지원 안내','생활비와 의료비 부담 덜기','생활비나 가족의 병원비로 어려움을 겪는 경우','지역 생활지원 창구','신청할 수 있는 생활비 지원과 필요한 서류가 궁금해요.','wallet'],
+ ['마음 상담','돌봄 고민을 이야기할 곳','혼자 고민을 안고 있거나 어디서 시작할지 모르는 누구나','청소년·청년 상담실','가족을 돌보면서 느끼는 부담을 이야기하고 싶어요.','chat'],
+ ['복지 정보 안내','다른 지원 제도 알아보기','사업 조건이 맞지 않거나 여러 지원을 함께 알아보고 싶은 누구나','지역 복지 안내 창구','제 상황에서 이용할 수 있는 다른 지원도 알아봐 주세요.','book']
+]
+
+const root=document.querySelector('#app')
+const paths={
+ home:'M3 10 12 3l9 7v10H15v-7H9v7H3Z',
+ heart:'M12 21C-7 9 6-1 12 7 18-1 31 9 12 21Z',
+ arrow:'M5 12H19m-6-6 6 6-6 6',right:'m9 6 6 6-6 6',back:'m15 6-6 6 6 6',
+ search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5',
+ spark:'M10 4Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4ZM19 2v6m-3-3h6',
+ chat:'M5 17Q-2 4 12 3Q22 3 22 12Q21 21 10 20L4 22ZM8 11h.1m4 0h.1m4 0h.1',
+ book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20',
+ leaf:'M4 19Q0 6 20 3Q22 22 4 19Zm-1 2 11-11',
+ wallet:'M20 8V4L4 6Q2 6 2 9V20H21V9H3m18 4h-6v4h6',
+ check:'m5 12 5 5 9-10',list:'M8 5H4V21H20V5H16M8 3h8v5H8ZM8 12h8m-8 4h5',
+ play:'M9 8v8l6-4ZM22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0'
+}
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`
+const btn=(a,t,c='primary',attr='')=>`<button class="${c}" data-action="${a}" ${attr}>${t}</button>`
+const row=(a,k,t,s,i=0)=>btn(a,`<i class="tone${i}">${icon(k)}</i><span>${t}<small>${s}</small></span>${icon('right')}`,'row')
+const title=(h,p='')=>`<h1>${h}</h1><p>${p}</p>`
+const panel=(t,c='')=>`<section class="box ${c}">${t}</section>`
+let answers=questions.map(()=>[]), selected=null
+const ready=()=>answers.every(a=>a.length)
+const answer=i=>answers[i].map(n=>questions[i][1][n]).join(', ')
+const target=()=>selected??answers[3][0]??2
+const reset=()=>{answers=questions.map(()=>[]);selected=null}
+const tabs=[['home','home','홈'],['support','search','지원 찾기'],['ai','spark','AI 번역기'],['consult','chat','상담']]
+function home(){
+ return `<section class="hero"><b>가족돌봄 청소년·청년</b><h1>가족을 돌보는 나,<br>어떤 도움을<br>받을 수 있을까?</h1><p>4가지 질문 · 약 1분</p></section>
+ ${btn('q0', '내 돌봄 상황 알아보기 '+icon('arrow'))}
+ ${btn(ready()?'result':'sample',icon(ready()?'list':'play')+(ready()?'내 결과 다시 보기':'가상 사례로 체험하기'),'link')}
+ <h2>바로가기</h2>
+ ${row('support','search','지원 찾기','필요한 도움과 문의처 알아보기')}
+ ${row('ai','spark','AI 돌봄 번역기','내 상황을 상담 문장으로 바꾸기',1)}
+ ${row('consult','chat','상담 단계','상담용 요약과 진행 과정 보기',2)}
+ <footer>발표용 시제품 · 답변은 저장되거나 전송되지 않아요</footer>`
+}
+function question(n){
+ const [h,opts,multi]=questions[n]
+ return `<strong>질문 ${n+1} / 4</strong><div class="progress">${questions.map((_,i)=>i<=n?'<em></em>':'<i></i>').join('')}</div>`+
+ title(h,multi?'해당하는 일을 모두 골라 주세요.':'한 가지를 골라 주세요.')+
+ opts.map((t,i)=>btn('pick'+i,t+'<i>'+icon('check')+'</i>','option',`aria-pressed="${answers[n].includes(i)}"`)).join('')+
+ btn(n===3?'result':'q'+(n+1),n===3?'내 결과 보기':'다음','primary',answers[n].length?'':'disabled')+
+ btn('support','답변 없이 지원 찾기','link')
+}
+const summary=()=>panel(['하는 일','돌봄 빈도','어려움','원하는 도움'].map((v,i)=>`<div class="pair"><small>${v}</small><span>${answer(i)}</span></div>`).join(''))
+function result(){
+ return title('내 돌봄 상황','내가 고른 답을 모았어요. 지원 자격을 판단하는 결과는 아니에요.')+summary()+
+ panel('<strong>먼저 살펴볼 지원</strong><h2>'+services[answers[3][0]][0]+'</h2>'+services[answers[3][0]][1],'mint')+
+ btn('support','지원 찾기 '+icon('arrow'))+btn('q0','답변 수정하기','link')
+}
+function support(){
+ const first=answers[3][0]
+ return title('지원 찾기','시연용 지원 예시예요. 항목을 눌러 문의 방법을 확인하세요.')+
+ [0,1,2,3].sort((a,b)=>Number(b===first)-Number(a===first)).map(i=>{
+ const [h,d,,,,k]=services[i]
+ return row('s'+i,k,h+(first===i?' <b>추천</b>':''),d,i)
+ }).join('')+panel('<strong>사업 조건이 맞지 않나요?</strong>'+btn('s2','마음 상담 보기','link')+btn('s3','다른 복지 정보 보기','link'),'mint')+
+ (ready()?btn('ai','AI 돌봄 번역기 열기'):btn('q0','내 돌봄 상황 알아보기'))
+}
+function detail(i){
+ const [h,d,who,where,ask]=services[i]
+ return title(h,d)+panel('<strong>이런 경우에 알아보세요</strong><p>'+who+'</p><strong>가상 문의처</strong><p>'+where+' · 방문 상담</p><strong>이렇게 물어보세요</strong><p>“'+ask+'”</p>')+
+ btn('choose'+i,'이 지원으로 상담 준비하기')+btn(i===2?'s3':'s2',i===2?'다른 복지 정보 보기':'조건이 안 맞으면 마음 상담 보기','link')+btn('support','전체 지원 보기','link')
+}
+function speech(){
+ const difficulty=answers[2][0]===4?'어떤 점이 가장 힘든지는 아직 잘 모르겠어요':answer(2)
+ return `안녕하세요. 저는 ${answer(1)} 가족을 위해 ${answer(0)} 같은 일을 하고 있어요. ${difficulty}. ${services[target()][4]}`
+}
+function prepare(h){
+ return title(h,'상담 문장을 만들려면 돌봄 상황이 필요해요. 직접 고르거나 가상 사례로 시작하세요.')+
+ panel('<strong>가상 사례 · 고등학생</strong><p>거의 매일 집안일을 하고 가족과 병원에 가느라 공부할 시간이 부족해요. 돌봄을 나눌 사람이 필요해요.</p>','mint')+
+ btn('demo','가상 사례로 체험하기')+btn('q0','직접 선택하기','link')
+}
+function ai(){
+ if(!ready())return prepare('AI 돌봄 번역기')
+ return title('AI 돌봄 번역기','답변을 바탕으로 상담 첫마디를 만들었어요. 실제 AI 호출 없이 작동하는 데모예요.')+
+ panel('<strong>내가 고른 상황</strong><p>'+answer(0)+' · '+answer(1)+'<br>'+answer(2)+'</p>')+
+ panel('<strong>'+icon('spark')+' 이렇게 말해 보세요</strong><p class="quote">“'+speech()+'”</p>','mint')+
+ btn('consult','상담용 요약 보기 '+icon('arrow'))+btn('support','지원 다시 고르기','link')
+}
+function consult(){
+ if(!ready())return prepare('상담 단계')
+ return title('상담용 요약','1. 요약 확인　→　2. 모의 접수　→　3. 연계 확인')+summary()+
+ panel('<strong>가상 문의처 · '+services[target()][3]+'</strong><p>'+speech()+'</p>','mint')+
+ btn('done','담당자 연계 시연하기')+'<footer>실제 기관에 접수되거나 전송되지 않아요.</footer>'+btn('ai','상담 문장 보기','link')
+}
+function done(){
+ return title('모의 연계가 끝났어요','가상 사례로 살펴본 상담 과정이에요.')+
+ panel('<strong>✓　상담 요약 확인</strong><p>✓　모의 접수 완료</p><strong>✓　'+services[target()][3]+' 담당자 배정 예시</strong>','mint')+
+ '<p>실제 신청이나 담당자 배정은 이루어지지 않았어요.</p>'+btn('reset','답변 지우고 처음으로')+btn('consult','요약 다시 보기','link')
+}
+const screens={home,result,support,ai,consult,done}
+const names={result:'내 결과',support:'지원 찾기',ai:'AI 돌봄 번역기',consult:'상담 단계',done:'연계 시연'}
+let page='home'
+function render(stay=false){
+ page=location.hash.slice(1)
+ const q=/^q[0-3]$/.test(page),s=/^s[0-3]$/.test(page),n=Number(page[1])
+ if((!q&&!s&&!Object.hasOwn(screens,page))||(!ready()&&['result','done'].includes(page))||(q&&answers.slice(0,n).some(a=>!a.length)))page='home'
+ const active=s?'support':page==='done'?'consult':page==='result'?'home':page
+ const head=page==='home'?'<div class="brand">'+icon('heart')+'돌봄 시그널</div>':btn('back',icon('back'),'back','aria-label="뒤로 가기"')+(q?'내 돌봄 상황 알아보기':s?'지원 상세':names[page])
+ root.innerHTML='<header>'+head+'<b>시연용</b></header><main tabindex="-1">'+(q?question(n):s?detail(n):screens[page]())+'</main>'+
+ (q?'':'<nav>'+tabs.map(([a,k,t])=>btn(a,icon(k)+t,active===a?'active':'')).join('')+'</nav>')
+ if(!stay){window.scrollTo(0,0);root.querySelector('main').focus({preventScroll:true})}
+}
+function go(a){
+ if(location.hash==='#'+a)return render()
+ location.hash=a
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ let a=b.dataset.action
+ if(a==='back'){
+ if(history.state?.inside)return history.back()
+ return go('home')
+ }
+ if(a.startsWith('pick')){
+ const n=+page[1],i=+a.slice(4),arr=answers[n]
+ answers[n]=questions[n][2]?(arr.includes(i)?arr.filter(x=>x!==i):[...arr,i]):[i]
+ if(n===3&&arr[0]!==i)selected=null
+ render(true)
+ root.querySelector('[data-action="'+a+'"]').focus({preventScroll:true})
+ return
+ }
+ if(a==='reset'){reset();a='home'}
+ if(a==='sample'||a==='demo'){
+ answers=sample.map(v=>v.slice())
+ if(a==='sample')selected=null
+ a=a==='sample'?'result':page
+ }
+ if(a.startsWith('choose')){selected=+a.slice(6);a='ai'}
+ go(a)
+})
+window.addEventListener('hashchange',()=>{
+ if(!history.state&&location.hash&&location.hash!=='#home')history.replaceState({inside:true},'')
+ render()
+})
+render()
+</script></body></html>

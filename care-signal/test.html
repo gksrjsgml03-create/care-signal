@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><title>Mobile QA</title>
+<style>body{background:#eee}iframe{border:0;vertical-align:top}</style>
+<pre id="log"></pre>
+<script>
+const wait=ms=>new Promise(r=>setTimeout(r,ms))
+async function run(width){
+ const f=document.createElement('iframe')
+ f.width=width;f.height=844;f.src='/'
+ document.body.append(f)
+ await new Promise(r=>f.onload=r)
+ const d=f.contentDocument
+ const button=a=>d.querySelector('[data-action="'+a+'"]')
+ async function click(a){
+  if(!button(a)||button(a).disabled)throw Error('unavailable '+a)
+  button(a).click()
+  await wait(65)
+  if(d.documentElement.scrollWidth>width)throw Error('overflow '+a)
+ }
+ if(!button('sample'))throw Error('home')
+ for(const a of ['q0','pick0','pick1','q1','pick2','back','q1','pick3','q2','pick2','q3','pick1','result','support','s1','s2','s3','choose3','consult'])await click(a)
+ if(!d.body.innerText.includes('비용이 걱정돼요')||!d.body.innerText.includes('지역 복지 안내 창구'))throw Error('summary')
+ for(const a of ['done','reset','sample','support','s0','choose0','consult','done','reset','ai','demo','consult','done','reset'])await click(a)
+ if(!button('sample'))throw Error('reset')
+}
+async function check(){
+ for(const w of [320,390,412]){
+  try{await run(w);document.querySelector('pre').textContent+=w+' PASS '}
+  catch(e){document.querySelector('pre').textContent+=w+' '+e}
+ }
+}
+check()
+</script>

@@ -1,0 +1,10 @@
+{
+ "id":"/","name":"돌봄 시그널","short_name":"돌봄 시그널","lang":"ko",
+ "description":"가족돌봄 청소년·청년 지원 탐색 및 상담 준비",
+ "start_url":"/","scope":"/","display":"standalone",
+ "background_color":"#def6eb","theme_color":"#def6eb",
+ "icons":[
+  {"src":"icons/Icon-192.png","sizes":"192x192","type":"image/png"},
+  {"src":"icons/Icon-512.png","sizes":"512x512","type":"image/png"}
+ ]
+}

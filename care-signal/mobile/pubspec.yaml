@@ -1,0 +1,18 @@
+name: care_signal
+description: 가족돌봄 청소년·청년을 위한 돌봄 시그널 시제품
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.10.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.0.10
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/bunny.svg
